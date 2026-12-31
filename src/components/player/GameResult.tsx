@@ -7,11 +7,7 @@ import { buildScore, getDayFormattedText } from "../../services/function";
 import { recordDailyPlay } from "../../services/dailyStreak";
 import Table from "./Scoreboard";
 import TheMoneytizerAd from "../TheMoneytizerAd";
-import {
-  hasShownResultInterstitialToday,
-  markResultInterstitialShownToday,
-  RESULT_INTERSTITIAL_ENABLED,
-} from "../../services/resultInterstitial";
+import { RESULT_INTERSTITIAL_ENABLED } from "../../services/resultInterstitial";
 
 const SHARE_EMOJI = {
   skipped: "\u2B1B\uFE0F",
@@ -107,9 +103,7 @@ function GameResult({ songConfig, date }: { songConfig: any, date: string }) {
 
   const [showCopied, setShowCopied] = useState(false);
   const [dailyStreak, setDailyStreak] = useState(0);
-  const [shouldLoadInterstitialAd] = useState(
-    () => RESULT_INTERSTITIAL_ENABLED && !hasShownResultInterstitialToday()
-  );
+  const shouldLoadInterstitialAd = RESULT_INTERSTITIAL_ENABLED;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -126,12 +120,6 @@ function GameResult({ songConfig, date }: { songConfig: any, date: string }) {
   useEffect(() => {
     setDailyStreak(recordDailyPlay(date));
   }, [date]);
-
-  useEffect(() => {
-    if (shouldLoadInterstitialAd) {
-      markResultInterstitialShownToday();
-    }
-  }, [shouldLoadInterstitialAd]);
 
   const copyResult = (text: string) => {
     const copied = copy(text, {
