@@ -145,7 +145,22 @@ function App() {
             type="button"
             onClick={() => navigateTo("hub")}
           >
-            <span aria-hidden="true">←</span> Tutti i giochi
+            <svg
+              className="game-back-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="11 18 5 12 11 6" />
+            </svg>
+            <span>Menu</span>
           </button>
           <GameContextProvider date={serverDate}>
             <PlayerContainer

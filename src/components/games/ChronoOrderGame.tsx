@@ -335,8 +335,27 @@ function ChronoOrderGame({
 
   return (
     <main className="chrono-game">
-      <button className="chrono-back" type="button" onClick={onBack}>
-        <span aria-hidden="true">←</span> Tutti i giochi
+      <button
+        className="game-back-link"
+        type="button"
+        onClick={onBack}
+      >
+        <svg
+          className="game-back-icon"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="11 18 5 12 11 6" />
+        </svg>
+        <span>Menu</span>
       </button>
 
       <header className="chrono-heading">
@@ -558,14 +577,14 @@ function ChronoOrderGame({
                   </button>
                 </div>
               </div>
-              <div className="chrono-position-actions">
+              <div className="chrono-guess-actions">
                 <button
-                  className="chrono-text-action"
+                  className="chrono-skip-button"
                   type="button"
                   disabled={bonuses < 1}
                   onClick={handleSkipPosition}
                 >
-                  Salta il posizionamento <span>−1 bonus</span>
+                  SALTA <span>(−1 bonus)</span>
                 </button>
               </div>
               {isDragging && (
