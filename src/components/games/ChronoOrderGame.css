@@ -59,6 +59,11 @@
 }
 
 .chrono-counter-icon {
+  color: var(--color-bonus);
+  font-size: 17px;
+}
+
+.chrono-counter-done {
   color: var(--color-positive);
   font-size: 17px;
 }

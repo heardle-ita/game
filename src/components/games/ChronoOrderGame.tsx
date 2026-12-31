@@ -384,6 +384,13 @@ function ChronoOrderGame({
             </span>
             <span><strong>{TOTAL_ERRORS - errors} / {TOTAL_ERRORS}</strong> errori rimasti</span>
           </div>
+          <div
+            className="chrono-counter"
+            aria-label={`${timeline.length} brani posizionati su 10`}
+          >
+            <span className="chrono-counter-done" aria-hidden="true">✔</span>
+            <span><strong>{timeline.length} / 10 </strong> brani posizionati</span>
+          </div>
         </div>
       </section>
 
@@ -610,9 +617,6 @@ function ChronoOrderGame({
       {phase === "result" && (
         <section className="chrono-result" aria-live="polite">
           <p className="chrono-eyebrow">{won ? "SFIDA COMPLETATA" : "FINE PARTITA"}</p>
-          <p className="chrono-result-summary">
-            {timeline.length} brani posizionati · {errors} errori · {bonuses} bonus rimasti
-          </p>
           <ol className="chrono-reveal-list">
             {orderedSongs.map((song) => (
               <li key={song.id}>

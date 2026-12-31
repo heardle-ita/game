@@ -22,6 +22,7 @@ body {
 
 :root {
   --color-positive: #1d7e05;
+  --color-bonus: #cf7d02;
   --color-negative: #ff0000;
   --color-fg: #ffffff;
   --color-mg: #444;
