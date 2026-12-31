@@ -1,0 +1,129 @@
+.game-hub {
+  width: 100%;
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 12px;
+  color: var(--color-fg);
+}
+
+.hub-hero {
+  padding: 24px 0 20px;
+  border-bottom: 1px solid var(--color-line);
+  text-align: center;
+}
+
+.hub-intro {
+  margin: 10px 0 0;
+  color: var(--color-fg);
+}
+
+.hub-games {
+  padding-top: 22px;
+}
+
+.hub-section-heading {
+  margin: 0 0 12px;
+}
+
+.hub-section-heading h2 {
+  margin: 0;
+}
+
+.hub-game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hub-game-card {
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-fg);
+  text-align: left;
+  text-decoration: none;
+}
+
+a.hub-game-card {
+  cursor: pointer;
+}
+
+a.hub-game-card:hover,
+a.hub-game-card:focus-visible {
+  border-color: var(--color-positive);
+  outline: none;
+}
+
+.hub-card-icon {
+  margin-bottom: 8px;
+  color: var(--color-positive);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.hub-card-title {
+  font-weight: 700;
+}
+
+.hub-card-description {
+  margin-top: 6px;
+  color: #ccc;
+  font-size: 13px;
+}
+
+.hub-card-cta {
+  margin-top: auto;
+  padding-top: 14px;
+  color: #78c765;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hub-card-tag {
+  margin-bottom: 6px;
+  color: var(--color-line);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.hub-game-card--soon {
+  min-height: 110px;
+  justify-content: center;
+  color: var(--color-line);
+}
+
+.hub-game-card--soon .hub-card-description {
+  color: var(--color-line);
+}
+
+.hub-how-to {
+  margin-top: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--color-line);
+  text-align: center;
+}
+
+.hub-how-to h2 {
+  margin: 0;
+}
+
+.hub-how-to > p {
+  margin: 10px 0 0;
+  color: #ccc;
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .hub-game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-game-card {
+    min-height: 125px;
+  }
+}

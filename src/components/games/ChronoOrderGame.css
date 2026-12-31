@@ -1,0 +1,432 @@
+.chrono-game {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 10px 12px 28px;
+  color: var(--color-fg);
+}
+
+.chrono-back {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-line);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+
+.chrono-back span {
+  margin-right: 6px;
+  color: var(--color-positive);
+}
+
+.chrono-heading {
+  padding: 16px 0 20px;
+  text-align: center;
+}
+
+.chrono-eyebrow {
+  margin: 0 0 8px;
+  color: var(--color-line);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chrono-heading h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.chrono-heading > p:last-child {
+  margin: 8px 0 0;
+  color: #ccc;
+  font-size: 14px;
+}
+
+.chrono-status {
+  padding: 12px 0;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.chrono-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--color-line);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.chrono-progress-track {
+  height: 7px;
+  overflow: hidden;
+  margin: 10px 0;
+  border-radius: 4px;
+  background: var(--color-mg);
+}
+
+.chrono-progress-track > span {
+  display: block;
+  height: 100%;
+  background: var(--color-positive);
+  transition: width 180ms ease;
+}
+
+.chrono-counters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.chrono-counter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #ccc;
+  font-size: 12px;
+}
+
+.chrono-counter strong {
+  color: var(--color-fg);
+}
+
+.chrono-counter-icon {
+  color: var(--color-positive);
+  font-size: 17px;
+}
+
+.chrono-lives {
+  display: flex;
+  gap: 3px;
+  color: red;
+  font-size: 9px;
+}
+
+.chrono-lives .is-used {
+  color: var(--color-line);
+}
+
+.chrono-turn {
+  margin-top: 18px;
+  padding: 4px 0 12px;
+}
+
+.chrono-step-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.chrono-step-heading .chrono-eyebrow {
+  margin-bottom: 3px;
+}
+
+.chrono-step-number {
+  color: var(--color-positive);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.chrono-step-heading h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.chrono-current-artist {
+  margin: 4px 0 0;
+  color: #ccc;
+  font-size: 13px;
+}
+
+.chrono-hint {
+  margin: 12px 0;
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.chrono-audio {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 14px 0;
+}
+
+.chrono-guess-form {
+  display: flex;
+  gap: 8px;
+}
+
+.chrono-guess-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  outline: none;
+  background: transparent;
+  color: var(--color-fg);
+  font: inherit;
+  font-size: 14px;
+}
+
+.chrono-guess-form input:focus {
+  border-color: var(--color-positive);
+}
+
+.chrono-guess-form button,
+.chrono-primary-button {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-positive);
+  color: var(--color-fg);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chrono-guess-form button:disabled,
+.chrono-text-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.chrono-text-action {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: #ccc;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.chrono-text-action span {
+  color: var(--color-line);
+  font-size: 10px;
+}
+
+.chrono-feedback {
+  margin: 12px 0 0;
+  padding: 9px 0;
+  border-top: 1px solid var(--color-line);
+  color: #ccc;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.chrono-timeline-viewport {
+  overflow-x: auto;
+  margin: 14px 0 4px;
+  padding-bottom: 8px;
+}
+
+.chrono-timeline {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  align-items: stretch;
+}
+
+.chrono-timeline-entry {
+  display: flex;
+  align-items: center;
+}
+
+.chrono-insert {
+  display: flex;
+  width: 42px;
+  min-height: 112px;
+  flex: 0 0 42px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--color-line);
+  background: transparent;
+  color: #ccc;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+}
+
+.chrono-insert:last-child {
+  border-right: 1px solid var(--color-line);
+}
+
+.chrono-insert:hover,
+.chrono-insert:focus-visible {
+  color: var(--color-positive);
+}
+
+.chrono-insert span {
+  color: var(--color-positive);
+  font-size: 20px;
+}
+
+.chrono-insert small {
+  font-size: 10px;
+}
+
+.chrono-placed-song {
+  display: flex;
+  width: 126px;
+  min-height: 112px;
+  flex: 0 0 126px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+}
+
+.chrono-song-year {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.chrono-timeline-axis {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin: 7px 0;
+  background: var(--color-line);
+}
+
+.chrono-song-title {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chrono-song-artist {
+  max-width: 100%;
+  overflow: hidden;
+  margin-top: 3px;
+  color: #aaa;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chrono-result {
+  margin-top: 16px;
+  padding: 15px 0;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  text-align: center;
+}
+
+.chrono-result-icon {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--color-positive);
+  font-size: 22px;
+}
+
+.chrono-result h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.chrono-result-summary {
+  margin: 9px 0 16px;
+  color: #ccc;
+  font-size: 12px;
+}
+
+.chrono-reveal-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.chrono-reveal-list li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 0;
+  border-bottom: 1px solid #444;
+}
+
+.chrono-reveal-list li > span:first-child {
+  color: var(--color-positive);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chrono-reveal-list li > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chrono-reveal-list strong {
+  display: block;
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chrono-reveal-list small {
+  display: block;
+  overflow: hidden;
+  margin-top: 3px;
+  color: #aaa;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chrono-primary-button {
+  margin-top: 4px;
+}
+
+.chrono-rules {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 15px;
+  color: var(--color-line);
+  font-size: 10px;
+}
+
+.chrono-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .chrono-reveal-list {
+    grid-template-columns: 1fr;
+  }
+}

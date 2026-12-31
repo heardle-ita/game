@@ -4,6 +4,15 @@ Versione Italiana di Heardle.
 
 ---
 
+## Modalità di gioco
+
+- **Heardle del giorno** (`/game1`): indovina il brano quotidiano ascoltandone brevi estratti.
+- **Ordine nel tempo** (`/chronoGame`): indovina 10 brani italiani con un tentativo e ordinali per anno di uscita. Gli anni dei brani già posizionati sono visibili sulla cronologia. Parti con 3 bonus da usare per saltare un indovinello o un posizionamento; hai a disposizione 5 errori.
+
+Ordine nel tempo usa la ricerca Spotify e le anteprime audio disponibili. L'anno mostrato a fine partita è quello di pubblicazione dell'album fornito da Spotify.
+
+---
+
 ## Environment Variables (`.env`)
 
 The project requires a `.env` file in the **root of the repository** to run locally. This file is **not committed to the repository** (it is listed in `.gitignore`) to protect sensitive credentials.
