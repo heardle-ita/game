@@ -133,7 +133,11 @@ function App() {
           </div>
         </main>
       ) : view === "chrono" ? (
-        <ChronoOrderGame songs={chronoSongs} onBack={() => navigateTo("hub")} />
+        <ChronoOrderGame
+          songs={chronoSongs}
+          accessToken={accessToken}
+          onBack={() => navigateTo("hub")}
+        />
       ) : (
         <>
           <button

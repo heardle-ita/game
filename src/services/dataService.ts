@@ -154,7 +154,6 @@ export const getDailySong = (
               image: selectedSong.album.images[0].url,
             };
 
-            console.log(hardCodedSong)
             // Store the song data in Firebase
             await setSong(dayPath, hardCodedSong);
 

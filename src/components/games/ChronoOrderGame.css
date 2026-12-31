@@ -53,36 +53,11 @@
   border-bottom: 1px solid var(--color-line);
 }
 
-.chrono-progress-label {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  color: var(--color-line);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-
-.chrono-progress-track {
-  height: 7px;
-  overflow: hidden;
-  margin: 10px 0;
-  border-radius: 4px;
-  background: var(--color-mg);
-}
-
-.chrono-progress-track > span {
-  display: block;
-  height: 100%;
-  background: var(--color-positive);
-  transition: width 180ms ease;
-}
-
 .chrono-counters {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: center;
+  gap: 20px;
 }
 
 .chrono-counter {
@@ -95,6 +70,7 @@
 
 .chrono-counter strong {
   color: var(--color-fg);
+  font-size: 16px;
 }
 
 .chrono-counter-icon {
@@ -140,19 +116,6 @@
   font-weight: 600;
 }
 
-.chrono-current-artist {
-  margin: 4px 0 0;
-  color: #ccc;
-  font-size: 13px;
-}
-
-.chrono-hint {
-  margin: 12px 0;
-  color: #ccc;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
 .chrono-audio {
   display: block;
   width: 100%;
@@ -163,27 +126,32 @@
 .chrono-guess-form {
   display: flex;
   gap: 8px;
+  flex-direction: column;
 }
 
-.chrono-guess-form input {
-  min-width: 0;
+.chrono-guess-select {
   flex: 1;
-  padding: 10px;
-  border: 1px solid var(--color-line);
-  border-radius: 4px;
-  outline: none;
-  background: transparent;
-  color: var(--color-fg);
-  font: inherit;
-  font-size: 14px;
+  min-width: 0;
+  width: 100%;
 }
 
-.chrono-guess-form input:focus {
-  border-color: var(--color-positive);
+.chrono-guess-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.chrono-guess-actions button {
+  margin-right: 0; /* evita margine extra dentro il flex */
+}
+
+.chrono-skip-button {
+  background: var(--color-mg) !important;
 }
 
 .chrono-guess-form button,
 .chrono-primary-button {
+  min-height: 42px;
   padding: 9px 14px;
   border: 0;
   border-radius: 4px;
@@ -220,12 +188,158 @@
   font-size: 10px;
 }
 
-.chrono-feedback {
-  margin: 12px 0 0;
-  padding: 9px 0;
-  border-top: 1px solid var(--color-line);
-  color: #ccc;
+.chrono-record {
+  width: 232px;
+  height: 232px;
+  margin: 18px auto;
+  perspective: 800px;
+}
+
+.chrono-record-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 650ms ease;
+}
+
+.chrono-record.is-revealed .chrono-record-inner {
+  transform: rotateY(180deg);
+}
+
+.chrono-record-inner[role="button"] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.chrono-record-inner[role="button"]:active {
+  cursor: grabbing;
+}
+
+.chrono-record-inner.is-dragging {
+  opacity: 0.35;
+}
+
+.chrono-record-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #555;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at center, #111 0 2px, #242424 3px 4px, #101010 5px 7px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  backface-visibility: hidden;
+}
+
+.chrono-record-front {
+  transform: rotate(0);
+}
+
+.chrono-record-back {
+  transform: rotateY(180deg);
+}
+
+.chrono-record-center {
+  display: flex;
+  width: 44%;
+  height: 44%;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #999;
+  border-radius: 50%;
+  background: var(--color-mg);
+  color: var(--color-fg);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.chrono-record-info {
+  width: 63%;
+  height: 63%;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: #333;
+  text-align: center;
+}
+
+.chrono-record-info strong {
+  display: -webkit-box;
+  overflow: hidden;
   font-size: 12px;
+  line-height: 1.2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.chrono-record-info small,
+.chrono-record-info b {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chrono-record-info b {
+  font-size: 14px;
+}
+
+.chrono-record-outcome {
+  color: #ccc;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.chrono-record[data-outcome="correct"] .chrono-record-info {
+  border-color: #4caf50;
+  background: #277e2a;
+}
+
+.chrono-record[data-outcome="wrong"] .chrono-record-info {
+  border-color: red;
+  background: #7b0000;
+}
+
+.chrono-record-inner.is-playing .chrono-record-front {
+  animation: chrono-record-spin 2.5s linear infinite;
+}
+
+@keyframes chrono-record-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.chrono-drag-preview {
+  position: fixed;
+  z-index: 2000;
+  width: 232px;
+  height: 232px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.chrono-drag-preview .chrono-record-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.chrono-drag-preview .chrono-record-back {
+  transform: none;
+  backface-visibility: visible;
+}
+
+.chrono-hint {
+  margin: 12px 0;
+  color: #ccc;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -244,60 +358,70 @@
 
 .chrono-timeline-entry {
   display: flex;
-  align-items: center;
+  align-items: stretch;
 }
 
-.chrono-insert {
+.chrono-drop-zone {
   display: flex;
   width: 42px;
-  min-height: 112px;
+  min-height: 150px;
   flex: 0 0 42px;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  padding: 0;
-  border: 0;
-  border-left: 1px solid var(--color-line);
+  border: 1px dashed var(--color-line);
   background: transparent;
-  color: #ccc;
+  color: var(--color-positive);
   cursor: pointer;
   font: inherit;
-  font-size: 11px;
+  font-size: 22px;
 }
 
-.chrono-insert:last-child {
-  border-right: 1px solid var(--color-line);
+.chrono-drop-zone:hover,
+.chrono-drop-zone:focus-visible,
+.chrono-drop-zone.is-drop-target {
+  border-color: var(--color-positive);
+  background: rgba(29, 126, 5, 0.18);
+  outline: none;
 }
 
-.chrono-insert:hover,
-.chrono-insert:focus-visible {
-  color: var(--color-positive);
-}
-
-.chrono-insert span {
-  color: var(--color-positive);
-  font-size: 20px;
-}
-
-.chrono-insert small {
-  font-size: 10px;
-}
-
-.chrono-placed-song {
+.chrono-date-card {
   display: flex;
-  width: 126px;
-  min-height: 112px;
-  flex: 0 0 126px;
+  width: 132px;
+  min-height: 150px;
+  flex: 0 0 132px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: 10px;
+  color: #111;
   text-align: center;
 }
 
+.chrono-date-card--0 {
+  background: #e33464;
+  color: #fff;
+}
+
+.chrono-date-card--1 {
+  background: #71318b;
+  color: #fff;
+}
+
+.chrono-date-card--2 {
+  background: #f39a25;
+}
+
+.chrono-date-card--3 {
+  background: #168eaa;
+  color: #fff;
+}
+
+.chrono-date-card--4 {
+  background: #23a99a;
+}
+
 .chrono-song-year {
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 700;
 }
 
@@ -322,10 +446,25 @@
   max-width: 100%;
   overflow: hidden;
   margin-top: 3px;
-  color: #aaa;
+  color: inherit;
+  opacity: 0.82;
   font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.chrono-position-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.chrono-feedback {
+  margin: 12px 0 0;
+  padding: 9px 0;
+  border-top: 1px solid var(--color-line);
+  color: #ccc;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .chrono-result {
@@ -334,13 +473,6 @@
   border-top: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
   text-align: center;
-}
-
-.chrono-result-icon {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--color-positive);
-  font-size: 22px;
 }
 
 .chrono-result h2 {
@@ -426,7 +558,42 @@
 }
 
 @media (max-width: 520px) {
+  .chrono-record {
+    width: 208px;
+    height: 208px;
+  }
+
+  .chrono-drag-preview {
+    width: 208px;
+    height: 208px;
+  }
+
   .chrono-reveal-list {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrono-record-inner {
+    transition: none;
+  }
+
+  .chrono-record-inner.is-playing .chrono-record-front {
+    animation-duration: 10s;
+  }
+}
+
+@media (min-width: 521px) {
+  .chrono-guess-form {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .chrono-guess-select {
+    flex: 1;
+  }
+
+  .chrono-guess-actions {
+    flex: 0 0 auto;
   }
 }

@@ -2,8 +2,8 @@ export type GameRoute = "hub" | "heardle" | "chrono";
 
 export const GAME_ROUTE_PATHS: Record<GameRoute, string> = {
   hub: "/",
-  heardle: "/game1",
-  chrono: "/chronoGame",
+  heardle: "/heardle",
+  chrono: "/chrono",
 };
 
 export function getGameRoute(pathname: string): GameRoute {

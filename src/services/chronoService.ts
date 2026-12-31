@@ -28,7 +28,7 @@ async function searchArtist(
     q: `artist:${artist}`,
     type: "track",
     market: "IT",
-    limit: "20",
+    limit: "20"
   });
   const response = await fetch(
     `https://api.spotify.com/v1/search?${params.toString()}`,
