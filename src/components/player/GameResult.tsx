@@ -7,7 +7,6 @@ import { buildScore, getDayFormattedText } from "../../services/function";
 import { recordDailyPlay } from "../../services/dailyStreak";
 import Table from "./Scoreboard";
 import TheMoneytizerAd from "../TheMoneytizerAd";
-import { RESULT_INTERSTITIAL_ENABLED } from "../../services/resultInterstitial";
 
 const SHARE_EMOJI = {
   skipped: "\u2B1B\uFE0F",
@@ -103,7 +102,6 @@ function GameResult({ songConfig, date }: { songConfig: any, date: string }) {
 
   const [showCopied, setShowCopied] = useState(false);
   const [dailyStreak, setDailyStreak] = useState(0);
-  const shouldLoadInterstitialAd = RESULT_INTERSTITIAL_ENABLED;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -165,9 +163,7 @@ function GameResult({ songConfig, date }: { songConfig: any, date: string }) {
   return (
 
     <div id="result" className="w-full flex flex-col flex-grow relative">
-      {shouldLoadInterstitialAd && (
-        <TheMoneytizerAd siteId="138583" formatId={15} scriptPlacement="head" />
-      )}
+      <TheMoneytizerAd siteId="138583" formatId={15} scriptPlacement="head" />
       <div className="max-w-screen-sm w-full mx-auto h-full flex flex-col justify-between overflow-auto">
         <div className="p-3 pb-0 flex-col items-evenly">
           {

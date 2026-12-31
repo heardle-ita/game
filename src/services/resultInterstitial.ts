@@ -1,1 +1,0 @@
-export const RESULT_INTERSTITIAL_ENABLED = true;
