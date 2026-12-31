@@ -177,7 +177,9 @@ function GameResult({ songConfig, date }: { songConfig: any, date: string }) {
   return (
 
     <div id="result" className="w-full flex flex-col flex-grow relative">
-      {shouldLoadInterstitialAd && <TheMoneytizerAd siteId="138583" formatId={15} />}
+      {shouldLoadInterstitialAd && (
+        <TheMoneytizerAd siteId="138583" formatId={15} scriptPlacement="head" />
+      )}
       <div className="max-w-screen-sm w-full mx-auto h-full flex flex-col justify-between overflow-auto">
         <div className="p-3 pb-0 flex-col items-evenly">
           {

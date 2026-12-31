@@ -3,9 +3,14 @@ import { useEffect, useRef } from "react";
 type TheMoneytizerAdProps = {
   siteId: string;
   formatId: number;
+  scriptPlacement?: "container" | "head";
 };
 
-function TheMoneytizerAd({ siteId, formatId }: TheMoneytizerAdProps) {
+function TheMoneytizerAd({
+  siteId,
+  formatId,
+  scriptPlacement = "container",
+}: TheMoneytizerAdProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -13,6 +18,7 @@ function TheMoneytizerAd({ siteId, formatId }: TheMoneytizerAdProps) {
     if (!container) {
       return;
     }
+    const scriptTarget = scriptPlacement === "head" ? document.head : container;
 
     const generatorScript = document.createElement("script");
     generatorScript.src = `https://ads.themoneytizer.com/s/gen.js?type=${formatId}`;
@@ -28,12 +34,17 @@ function TheMoneytizerAd({ siteId, formatId }: TheMoneytizerAdProps) {
       console.error("Failed to load TheMoneytizer request script.", requestScript.src);
     };
 
-    container.append(generatorScript, requestScript);
+    scriptTarget.append(generatorScript, requestScript);
 
     return () => {
-      container.replaceChildren();
+      if (scriptPlacement === "head") {
+        generatorScript.remove();
+        requestScript.remove();
+      } else {
+        container.replaceChildren();
+      }
     };
-  }, [formatId, siteId]);
+  }, [formatId, scriptPlacement, siteId]);
 
   return <div id={`${siteId}-${formatId}`} ref={containerRef} />;
 }
