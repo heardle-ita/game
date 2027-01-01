@@ -12,6 +12,7 @@ import Select, {
 import { ChronoSong } from "../../types/interfaces/chronoSong";
 import { SongOption } from "../../types/interfaces/options";
 import { getList } from "../../services/spotifyService";
+import { getChronoSongs } from "../../services/chronoService";
 import {
   getCorrectInsertionIndex,
   isChronologicalInsertion,
@@ -29,7 +30,12 @@ interface ChronoOrderGameProps {
 }
 
 type GuessOutcome = "correct" | "wrong" | "skipped";
-type GamePhase = "guess" | "first-reveal" | "position" | "result";
+type GamePhase =
+  | "guess"
+  | "first-reveal"
+  | "position"
+  | "position-result"
+  | "result";
 
 function shuffle<T>(values: T[]): T[] {
   const result = [...values];
@@ -76,6 +82,7 @@ function ChronoOrderGame({
   onBack,
 }: ChronoOrderGameProps) {
   const [roundSongs, setRoundSongs] = useState(() => shuffle(songs));
+  const [seenSongIds, setSeenSongIds] = useState(() => songs.map((song) => song.id));
   const [timeline, setTimeline] = useState<ChronoSong[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [phase, setPhase] = useState<GamePhase>("guess");
@@ -89,6 +96,15 @@ function ChronoOrderGame({
   const [pendingLoss, setPendingLoss] = useState(false);
   const [bonuses, setBonuses] = useState(STARTING_BONUSES);
   const [won, setWon] = useState(false);
+  const [correctlyPlacedSongIds, setCorrectlyPlacedSongIds] = useState<Set<string>>(
+    () => new Set()
+  );
+  const [attemptedSongIds, setAttemptedSongIds] = useState<Set<string>>(
+    () => new Set()
+  );
+  const [positionCorrect, setPositionCorrect] = useState<boolean | null>(null);
+  const [isLoadingRound, setIsLoadingRound] = useState(false);
+  const [roundLoadError, setRoundLoadError] = useState("");
   const [isPlaying, setIsPlaying] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [dragPosition, setDragPosition] = useState({ x: 0, y: 0 });
@@ -150,6 +166,7 @@ function ChronoOrderGame({
   const handleGuess = () => {
     if (!currentSong || !guess) return;
 
+    setAttemptedSongIds((value) => new Set(value).add(currentSong.id));
     const isCorrect =
       normalizeSongGuess(guess.value) === normalizeSongGuess(currentSong.title);
     const outcome: GuessOutcome = isCorrect ? "correct" : "wrong";
@@ -170,6 +187,7 @@ function ChronoOrderGame({
 
     if (timeline.length === 0) {
       setTimeline([currentSong]);
+      setCorrectlyPlacedSongIds((value) => new Set(value).add(currentSong.id));
       setCurrentIndex((value) => value + 1);
       setPhase("first-reveal");
     } else {
@@ -180,6 +198,7 @@ function ChronoOrderGame({
   const handleSkipGuess = () => {
     if (!currentSong || bonuses < 1) return;
 
+    setAttemptedSongIds((value) => new Set(value).add(currentSong.id));
     setBonuses((value) => value - 1);
     setGuessOutcome("skipped");
     setRevealedSong(currentSong);
@@ -190,6 +209,7 @@ function ChronoOrderGame({
 
     if (timeline.length === 0) {
       setTimeline([currentSong]);
+      setCorrectlyPlacedSongIds((value) => new Set(value).add(currentSong.id));
       setCurrentIndex((value) => value + 1);
       setPhase("first-reveal");
     } else {
@@ -213,16 +233,20 @@ function ChronoOrderGame({
     setIsDragging(false);
     setDropIndex(null);
 
+    const nextTimeline = [...timeline];
+    const correctIndex = getCorrectInsertionIndex(timeline, revealedSong);
+    nextTimeline.splice(isCorrect ? index : correctIndex, 0, revealedSong);
+    setTimeline(nextTimeline);
+    setPositionCorrect(isCorrect);
+
     if (!isCorrect) {
       const nextErrors = Math.min(errors + 1, TOTAL_ERRORS);
       setErrors(nextErrors);
-      if (pendingLoss || nextErrors >= TOTAL_ERRORS) finishRound(false);
+      setPhase("position-result");
       return;
     }
 
-    const nextTimeline = [...timeline];
-    nextTimeline.splice(index, 0, revealedSong);
-    setTimeline(nextTimeline);
+    setCorrectlyPlacedSongIds((value) => new Set(value).add(revealedSong.id));
     setGuess(null);
     setSearchQuery("");
     setSearchOptions([]);
@@ -258,6 +282,27 @@ function ChronoOrderGame({
       getCorrectInsertionIndex(timeline, revealedSong),
       true
     );
+  };
+
+  const continueAfterPositionResult = () => {
+    if (pendingLoss || errors >= TOTAL_ERRORS) {
+      finishRound(false);
+      return;
+    }
+
+    const nextIndex = currentIndex + 1;
+    setCurrentIndex(nextIndex);
+    setRevealedSong(null);
+    setGuessOutcome(null);
+    setPositionCorrect(null);
+    setGuess(null);
+    setSearchQuery("");
+    setSearchOptions([]);
+    if (nextIndex >= roundSongs.length) {
+      finishRound(false);
+    } else {
+      setPhase("guess");
+    }
   };
 
   const findDropIndex = (x: number, y: number): number | null => {
@@ -310,8 +355,24 @@ function ChronoOrderGame({
     };
   }, [isDragging, phase, currentSong, revealedSong, timeline]);
 
-  const restartRound = () => {
-    setRoundSongs(shuffle(songs));
+  const restartRound = async () => {
+    setIsLoadingRound(true);
+    setRoundLoadError("");
+    try {
+      const nextSongs = await getChronoSongs(accessToken, seenSongIds);
+      setRoundSongs(shuffle(nextSongs));
+      setSeenSongIds((value) => [...value, ...nextSongs.map((song) => song.id)]);
+    } catch (error) {
+      console.error("Chrono round reload failed:", error);
+      setRoundLoadError(
+        error instanceof Error
+          ? error.message
+          : "Impossibile caricare nuovi brani. Riprova tra poco."
+      );
+      setIsLoadingRound(false);
+      return;
+    }
+
     setTimeline([]);
     setCurrentIndex(0);
     setPhase("guess");
@@ -324,7 +385,11 @@ function ChronoOrderGame({
     setPendingLoss(false);
     setBonuses(STARTING_BONUSES);
     setWon(false);
+    setCorrectlyPlacedSongIds(new Set());
+    setAttemptedSongIds(new Set());
+    setPositionCorrect(null);
     setIsPlaying(false);
+    setIsLoadingRound(false);
   };
 
   const orderedSongs = [...roundSongs].sort((first, second) =>
@@ -420,7 +485,7 @@ function ChronoOrderGame({
 
           <div
             key={displayedSong.id}
-            className={`chrono-record ${phase !== "guess" ? "is-revealed" : ""}`}
+            className={`chrono-record ${phase !== "guess" ? "is-revealed" : ""} ${phase === "position-result" && !positionCorrect ? "is-broken" : ""}`}
             data-outcome={guessOutcome || "unknown"}
           >
             <div
@@ -440,7 +505,9 @@ function ChronoOrderGame({
               <div className="chrono-record-face chrono-record-back">
                 <span className="chrono-record-center chrono-record-info">
                   <span className="chrono-record-outcome">
-                    {guessOutcome === "correct"
+                    {phase === "position-result" && !positionCorrect
+                      ? "POSIZIONE ERRATA"
+                      : guessOutcome === "correct"
                       ? "CORRETTO"
                       : guessOutcome === "wrong"
                       ? "SBAGLIATO"
@@ -451,7 +518,9 @@ function ChronoOrderGame({
                   <strong>{displayedSong.title}</strong>
                   <small>{displayedSong.artist}</small>
                   <b>
-                    {phase === "first-reveal" ? displayedSong.year : "????"}
+                    {phase === "first-reveal" || phase === "position-result"
+                      ? displayedSong.year
+                      : "????"}
                   </b>
                 </span>
               </div>
@@ -544,10 +613,12 @@ function ChronoOrderGame({
             </button>
           )}
 
-          {phase === "position" && (
+          {(phase === "position" || phase === "position-result") && (
             <>
               <p className="chrono-hint">
-                Trascina il disco nello spazio corretto. L’anno resta nascosto finché non confermi la posizione esatta.
+                {phase === "position-result"
+                  ? "Posizione sbagliata: il brano è stato inserito nel punto corretto della cronologia."
+                  : "Trascina il disco nello spazio corretto. L’anno resta nascosto finché non confermi la posizione esatta."}
               </p>
               <div
                 className="chrono-timeline-viewport"
@@ -556,16 +627,33 @@ function ChronoOrderGame({
                 <div className="chrono-timeline">
                   {timeline.map((song, index) => (
                     <div className="chrono-timeline-entry" key={song.id}>
-                      <button
-                        type="button"
-                        className={`chrono-drop-zone ${dropIndex === index ? "is-drop-target" : ""}`}
-                        data-chrono-drop-index={index}
-                        onClick={() => handlePosition(index)}
-                        aria-label={`Inserisci tra gli anni prima di ${song.year}, ${song.title}`}
+                      {phase === "position" && (
+                        <button
+                          type="button"
+                          className={`chrono-drop-zone ${dropIndex === index ? "is-drop-target" : ""}`}
+                          data-chrono-drop-index={index}
+                          onClick={() => handlePosition(index)}
+                          aria-label={`Inserisci tra gli anni prima di ${song.year}, ${song.title}`}
+                        >
+                          <span>+</span>
+                        </button>
+                      )}
+                      <article
+                        className={`chrono-date-card chrono-date-card--${index % 5} ${
+                          phase === "position-result" &&
+                          !positionCorrect &&
+                          revealedSong?.id === song.id
+                            ? "is-placement-correction"
+                            : ""
+                        }`}
                       >
-                        <span>+</span>
-                      </button>
-                      <article className={`chrono-date-card chrono-date-card--${index % 5}`}>
+                        {phase === "position-result" &&
+                          !positionCorrect &&
+                          revealedSong?.id === song.id && (
+                            <span className="chrono-placement-correction">
+                              POSIZIONE CORRETTA
+                            </span>
+                          )}
                         <strong className="chrono-song-year">{song.year}</strong>
                         <span className="chrono-timeline-axis" aria-hidden="true" />
                         <strong className="chrono-song-title">{song.title}</strong>
@@ -573,27 +661,39 @@ function ChronoOrderGame({
                       </article>
                     </div>
                   ))}
-                  <button
-                    type="button"
-                    className={`chrono-drop-zone ${dropIndex === timeline.length ? "is-drop-target" : ""}`}
-                    data-chrono-drop-index={timeline.length}
-                    onClick={() => handlePosition(timeline.length)}
-                    aria-label="Inserisci dopo l'ultimo brano"
-                  >
-                    <span>+</span>
-                  </button>
+                  {phase === "position" && (
+                    <button
+                      type="button"
+                      className={`chrono-drop-zone ${dropIndex === timeline.length ? "is-drop-target" : ""}`}
+                      data-chrono-drop-index={timeline.length}
+                      onClick={() => handlePosition(timeline.length)}
+                      aria-label="Inserisci dopo l'ultimo brano"
+                    >
+                      <span>+</span>
+                    </button>
+                  )}
                 </div>
               </div>
-              <div className="chrono-guess-actions">
+              {phase === "position" ? (
+                <div className="chrono-guess-actions">
+                  <button
+                    className="chrono-skip-button"
+                    type="button"
+                    disabled={bonuses < 1}
+                    onClick={handleSkipPosition}
+                  >
+                    SALTA <span>(−1 bonus)</span>
+                  </button>
+                </div>
+              ) : (
                 <button
-                  className="chrono-skip-button"
+                  className="chrono-primary-button"
                   type="button"
-                  disabled={bonuses < 1}
-                  onClick={handleSkipPosition}
+                  onClick={continueAfterPositionResult}
                 >
-                  SALTA <span>(−1 bonus)</span>
+                  Continua
                 </button>
-              </div>
+              )}
               {isDragging && (
                 <div
                   className="chrono-drag-preview"
@@ -618,15 +718,45 @@ function ChronoOrderGame({
         <section className="chrono-result" aria-live="polite">
           <p className="chrono-eyebrow">{won ? "SFIDA COMPLETATA" : "FINE PARTITA"}</p>
           <ol className="chrono-reveal-list">
-            {orderedSongs.map((song) => (
-              <li key={song.id}>
-                <span>{song.year}</span>
-                <span><strong>{song.title}</strong><small>{song.artist}</small></span>
-              </li>
-            ))}
+            {orderedSongs.map((song) => {
+              const isCorrectlyPlaced = correctlyPlacedSongIds.has(song.id);
+              const wasAttempted = attemptedSongIds.has(song.id);
+              const status = isCorrectlyPlaced
+                ? "is-correct"
+                : wasAttempted
+                ? "is-incorrect"
+                : "is-unattempted";
+              const description = isCorrectlyPlaced
+                ? "posizione corretta"
+                : wasAttempted
+                ? "brano tentato ma non posizionato correttamente"
+                : "brano non tentato";
+
+              return (
+                <li key={song.id}>
+                  <span
+                    className={`chrono-result-year ${status}`}
+                    aria-label={`Anno ${song.year}, ${description}`}
+                  >
+                    {song.year}
+                  </span>
+                  <span><strong>{song.title}</strong><small>{song.artist}</small></span>
+                </li>
+              );
+            })}
           </ol>
-          <button className="chrono-primary-button" type="button" onClick={restartRound}>
-            Gioca ancora
+          {roundLoadError && <p className="chrono-feedback" role="alert">{roundLoadError}</p>}
+          <button
+            className="chrono-primary-button"
+            type="button"
+            disabled={isLoadingRound}
+            onClick={restartRound}
+          >
+            {isLoadingRound
+              ? "Caricamento..."
+              : roundLoadError
+              ? "Riprova con altre canzoni"
+              : "Gioca ancora"}
           </button>
         </section>
       )}

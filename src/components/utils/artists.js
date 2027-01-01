@@ -301,6 +301,7 @@ export const artists = [
     "the kolors",
     "thegiornalisti",
     "the zen circus",
+    "tha supreme",
     "thasup",
     "tiromancino",
     "tiziano ferro",

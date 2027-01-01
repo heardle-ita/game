@@ -43,10 +43,13 @@ async function searchArtist(
   return data.tracks?.items || [];
 }
 
-export async function getChronoSongs(accessToken: string): Promise<ChronoSong[]> {
+export async function getChronoSongs(
+  accessToken: string,
+  excludedTrackIds: string[] = []
+): Promise<ChronoSong[]> {
   const selectedArtists = shuffled(Array.from(new Set(artists))).slice(0, 30);
   const songs: ChronoSong[] = [];
-  const usedTrackIds = new Set<string>();
+  const usedTrackIds = new Set(excludedTrackIds);
   const usedArtists = new Set<string>();
 
   for (let offset = 0; offset < selectedArtists.length && songs.length < 10; offset += 5) {

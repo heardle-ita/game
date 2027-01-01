@@ -296,8 +296,27 @@
   background: #7b0000;
 }
 
+.chrono-record.is-broken .chrono-record-face {
+  animation: chrono-record-break 350ms ease-in-out 4;
+}
+
 .chrono-record-inner.is-playing .chrono-record-front {
   animation: chrono-record-spin 2.5s linear infinite;
+}
+
+@keyframes chrono-record-break {
+  0%,
+  100% {
+    border-color: #555;
+    filter: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+
+  50% {
+    border-color: #ff2222;
+    filter: brightness(1.6) saturate(1.8);
+    box-shadow: 0 0 24px rgba(255, 0, 0, 0.95);
+  }
 }
 
 @keyframes chrono-record-spin {
@@ -386,6 +405,30 @@
   padding: 10px;
   color: #111;
   text-align: center;
+}
+
+.chrono-date-card.is-placement-correction {
+  position: relative;
+  z-index: 1;
+  outline: 4px solid #39ff14;
+  outline-offset: -4px;
+  box-shadow: 0 0 22px rgba(57, 255, 20, 0.8);
+}
+
+.chrono-placement-correction {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  max-width: calc(100% - 12px);
+  transform: translateX(-50%);
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: #fff;
+  color: #137f00;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .chrono-date-card--0 {
@@ -500,6 +543,18 @@
   color: var(--color-positive);
   font-size: 13px;
   font-weight: 700;
+}
+
+.chrono-reveal-list .chrono-result-year.is-correct {
+  color: var(--color-positive);
+}
+
+.chrono-reveal-list .chrono-result-year.is-incorrect {
+  color: #ff3333;
+}
+
+.chrono-reveal-list .chrono-result-year.is-unattempted {
+  color: #888;
 }
 
 .chrono-reveal-list li > span:last-child {
