@@ -89,6 +89,7 @@ function ChronoOrderGame({
   const [revealedSong, setRevealedSong] = useState<ChronoSong | null>(null);
   const [guessOutcome, setGuessOutcome] = useState<GuessOutcome | null>(null);
   const [guess, setGuess] = useState<SongOption | null>(null);
+  const [artistHintShown, setArtistHintShown] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOptions, setSearchOptions] = useState<SongOption[]>([]);
   const [isSearching, setIsSearching] = useState(false);
@@ -166,6 +167,7 @@ function ChronoOrderGame({
   const handleGuess = () => {
     if (!currentSong || !guess) return;
 
+    setArtistHintShown(false);
     setAttemptedSongIds((value) => new Set(value).add(currentSong.id));
     const isCorrect =
       normalizeSongGuess(guess.value) === normalizeSongGuess(currentSong.title);
@@ -198,6 +200,7 @@ function ChronoOrderGame({
   const handleSkipGuess = () => {
     if (!currentSong || bonuses < 1) return;
 
+    setArtistHintShown(false);
     setAttemptedSongIds((value) => new Set(value).add(currentSong.id));
     setBonuses((value) => value - 1);
     setGuessOutcome("skipped");
@@ -215,6 +218,12 @@ function ChronoOrderGame({
     } else {
       setPhase("position");
     }
+  };
+
+  const handleArtistHint = () => {
+    if (!currentSong || bonuses < 1 || artistHintShown) return;
+    setBonuses((value) => value - 1);
+    setArtistHintShown(true);
   };
 
   const continueAfterFirstSong = () => {
@@ -379,6 +388,7 @@ function ChronoOrderGame({
     setRevealedSong(null);
     setGuessOutcome(null);
     setGuess(null);
+    setArtistHintShown(false);
     setSearchQuery("");
     setSearchOptions([]);
     setErrors(0);
@@ -420,7 +430,7 @@ function ChronoOrderGame({
           <line x1="19" y1="12" x2="5" y2="12" />
           <polyline points="11 18 5 12 11 6" />
         </svg>
-        <span>Menu</span>
+        <span>Torna ai giochi</span>
       </button>
 
       <header className="chrono-heading">
@@ -500,7 +510,13 @@ function ChronoOrderGame({
               onPointerDown={handlePointerDown}
             >
               <div className="chrono-record-face chrono-record-front">
-                <span className="chrono-record-center">?</span>
+                <span
+                  className={`chrono-record-center ${
+                    phase === "guess" && artistHintShown ? "is-artist-hint" : ""
+                  }`}
+                >
+                  {phase === "guess" && artistHintShown ? displayedSong.artist : "?"}
+                </span>
               </div>
               <div className="chrono-record-face chrono-record-back">
                 <span className="chrono-record-center chrono-record-info">
@@ -594,6 +610,15 @@ function ChronoOrderGame({
                     onClick={handleSkipGuess}
                   >
                     SALTA <span>(−1 bonus)</span>
+                  </button>
+                  <button
+                    className="chrono-skip-button chrono-help-button"
+                    type="button"
+                    disabled={bonuses < 1 || artistHintShown}
+                    aria-pressed={artistHintShown}
+                    onClick={handleArtistHint}
+                  >
+                    AIUTO <span>(−1 bonus)</span>
                   </button>
                   <button type="submit" disabled={!guess}>
                     CONFERMA

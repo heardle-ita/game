@@ -8,6 +8,10 @@ function modalReducer(state, action) {
         case 'HowToPlay': {
             return { currentModal: "HowToPlay" }
         }
+        case 'DailyHelp':
+        case 'ChronoHelp': {
+            return { currentModal: action.type }
+        }
         case 'Versions': {
             return { currentModal: "Versions" }
         }

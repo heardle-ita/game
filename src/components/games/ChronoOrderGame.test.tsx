@@ -166,6 +166,27 @@ test("spending a skip deducts one bonus", () => {
   expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
 });
 
+test("shows the artist hint on the record for one bonus", () => {
+  jest.spyOn(Math, "random").mockReturnValue(0.9);
+  const { container } = render(
+    <ChronoOrderGame
+      songs={songs}
+      accessToken="test-token"
+      onBack={jest.fn()}
+    />
+  );
+
+  const helpButton = screen.getByRole("button", { name: /aiuto/i });
+  expect(container.querySelector(".chrono-record-front .chrono-record-center")).toHaveTextContent("?");
+  fireEvent.click(helpButton);
+
+  expect(screen.getByLabelText("2 bonus rimasti")).toBeInTheDocument();
+  expect(container.querySelector(".chrono-record-front .chrono-record-center")).toHaveTextContent(
+    "Artista A"
+  );
+  expect(helpButton).toBeDisabled();
+});
+
 test("loads a new set of songs when restarting and excludes the previous set", async () => {
   jest.spyOn(Math, "random").mockReturnValue(0.9);
   jest
@@ -201,6 +222,9 @@ test("loads a new set of songs when restarting and excludes the previous set", a
 
 test("shows unattempted songs in gray at the end of a lost round", async () => {
   jest.spyOn(Math, "random").mockReturnValue(0.9);
+  jest
+    .spyOn(HTMLMediaElement.prototype, "pause")
+    .mockImplementation(() => undefined);
   const search = getList as jest.MockedFunction<typeof getList>;
   search.mockResolvedValue([
     { label: "Artista - Risposta errata", value: "RispostaErrata" },

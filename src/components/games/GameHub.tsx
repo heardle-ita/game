@@ -1,11 +1,19 @@
 import "./GameHub.css";
+import CookiePreferencesButton from "../legal/CookiePreferencesButton";
 
 interface GameHubProps {
   onPlayHeardle: () => void;
   onPlayChrono: () => void;
+  onOpenPrivacy: () => void;
+  onOpenCookies: () => void;
 }
 
-function GameHub({ onPlayHeardle, onPlayChrono }: GameHubProps) {
+function GameHub({
+  onPlayHeardle,
+  onPlayChrono,
+  onOpenPrivacy,
+  onOpenCookies,
+}: GameHubProps) {
   return (
     <main className="game-hub">
       <section className="hub-hero">
@@ -85,6 +93,31 @@ function GameHub({ onPlayHeardle, onPlayChrono }: GameHubProps) {
           Scegli una modalità e segui le istruzioni per iniziare.
         </p>
       </section>
+
+      <footer className="hub-footer">
+        <nav aria-label="Informazioni legali e privacy">
+          <a
+            href="/privacy-policy"
+            onClick={(event) => {
+              event.preventDefault();
+              onOpenPrivacy();
+            }}
+          >
+            Privacy Policy
+          </a>
+          <a
+            href="/cookie-policy"
+            onClick={(event) => {
+              event.preventDefault();
+              onOpenCookies();
+            }}
+          >
+            Cookie Policy
+          </a>
+          <CookiePreferencesButton />
+        </nav>
+        <p>© {new Date().getFullYear()} Heardle.it</p>
+      </footer>
     </main>
   );
 }

@@ -27,11 +27,8 @@ function CheckDate() {
   return (
     <div className="bg-custom-bg text-custom-fg overflow-auto flex flex-col mobile-h">
       <ModalContextProvider>
-        <Header />
-        <AllModals />
-      </ModalContextProvider>
-      {
-        errorData ? (
+        {errorData && <Header view="hub" />}
+        {errorData ? (
           <div className="date-check-container">
             <div>
             <pre>
@@ -103,8 +100,11 @@ function CheckDate() {
               <p>Oh no, hai cambiato la data del sistema!</p>
             </div>
           </div>
-        ) : <App />
-      }
+        ) : (
+          <App />
+        )}
+        <AllModals />
+      </ModalContextProvider>
     </div>
   );
   

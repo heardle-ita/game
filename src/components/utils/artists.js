@@ -327,5 +327,6 @@ export const artists = [
     "willie peyote",
     "zero assoluto",
     "zoda",
-    "zucchero"
+    "zucchero",
+    "glocky"
 ]

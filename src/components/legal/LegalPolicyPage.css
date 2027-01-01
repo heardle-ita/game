@@ -1,0 +1,146 @@
+.legal-page {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 16px 48px;
+  color: var(--color-fg);
+}
+
+.legal-back {
+  display: block;
+  margin: 0 0 18px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-line);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+
+.legal-back:hover,
+.legal-back:focus-visible {
+  color: var(--color-fg);
+}
+
+.legal-document {
+  padding: 24px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.legal-document h1 {
+  margin: 16px 0 0;
+  font-size: clamp(26px, 5vw, 36px);
+  line-height: 1.2;
+}
+
+.legal-document h2 {
+  margin: 28px 0 8px;
+  font-size: 18px;
+}
+
+.legal-document p,
+.legal-document ul {
+  color: #d4d4d4;
+}
+
+.legal-document li + li {
+  margin-top: 8px;
+}
+
+.legal-document a {
+  color: #9cd98d;
+  text-underline-offset: 3px;
+}
+
+.legal-status {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid #f0a33a;
+  border-radius: 4px;
+  background: rgba(240, 163, 58, 0.1);
+  color: #ffd69b !important;
+  font-size: 13px;
+}
+
+.legal-updated {
+  margin: 8px 0 0;
+  color: var(--color-line) !important;
+  font-size: 13px;
+}
+
+.legal-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.legal-document table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.legal-document th,
+.legal-document td {
+  min-width: 140px;
+  padding: 10px;
+  border: 1px solid var(--color-line);
+  vertical-align: top;
+}
+
+.legal-document th {
+  color: var(--color-fg);
+}
+
+.legal-document td {
+  color: #d4d4d4;
+}
+
+.legal-cookie-button {
+  padding: 10px 14px;
+  border: 1px solid #f0a33a;
+  border-radius: 6px;
+  background: rgba(240, 163, 58, 0.12);
+  color: #ffd69b;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.legal-cookie-button:hover,
+.legal-cookie-button:focus-visible {
+  background: rgba(240, 163, 58, 0.22);
+}
+
+.legal-document .cookie-preferences-control {
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.legal-document .cookie-preferences-error {
+  font-size: 13px;
+}
+
+.legal-contact {
+  margin: 30px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (max-width: 520px) {
+  .legal-page {
+    padding: 8px 12px 32px;
+  }
+
+  .legal-document {
+    padding: 16px;
+  }
+
+  .legal-document h2 {
+    font-size: 16px;
+  }
+}

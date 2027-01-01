@@ -118,6 +118,59 @@ a.hub-game-card:focus-visible {
   font-size: 13px;
 }
 
+.hub-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 16px 0 8px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-line);
+  font-size: 12px;
+}
+
+.hub-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.hub-footer a,
+.hub-footer button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-preferences-control {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.cookie-preferences-error {
+  flex-basis: 100%;
+  color: #ffd69b;
+}
+
+.hub-footer a:hover,
+.hub-footer a:focus-visible,
+.hub-footer button:hover,
+.hub-footer button:focus-visible {
+  color: var(--color-fg);
+}
+
+.hub-footer p {
+  margin: 0;
+}
+
 @media (max-width: 520px) {
   .hub-game-grid {
     grid-template-columns: 1fr;
@@ -125,5 +178,10 @@ a.hub-game-card:focus-visible {
 
   .hub-game-card {
     min-height: 125px;
+  }
+
+  .hub-footer {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

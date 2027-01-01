@@ -6,7 +6,14 @@
   <script>
     (function () {
       var route = window.location.pathname.replace(/\/+$/, "");
-      if (route === "/game1" || route === "/chronoGame") {
+      if (
+        route === "/game1" ||
+        route === "/chronoGame" ||
+        route === "/heardle" ||
+        route === "/chrono" ||
+        route === "/privacy-policy" ||
+        route === "/cookie-policy"
+      ) {
         window.location.replace("/?p=" + encodeURIComponent(route));
       }
     })();

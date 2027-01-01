@@ -3,6 +3,7 @@ import Versions from "./Versions";
 import Stats from "./Stats";
 import About from "./About";
 import Hearth from "./Hearth";
+import GameHelp from "./GameHelp";
 
 
 function AllModals() {
@@ -14,6 +15,7 @@ function AllModals() {
             <About />
             <Hearth />
             <Versions />
+            <GameHelp />
         </>
     );
 

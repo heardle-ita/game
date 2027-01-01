@@ -39,9 +39,47 @@ function Hearth() {
                      </a>
                   </p>
                </div>
-               <div className="text">
-                    <p className="pt-3 mb-3 text-xs text-custom-line">Un ringrazimento speciale a <a href="https://github.com/agtokty">agtokty</a></p>
-               </div>
+               <section
+                  className="mt-5 border-t border-custom-mg pt-4 text-center"
+                  aria-label="Sviluppatori"
+               >
+                  <h3 className="mb-3 text-xs uppercase tracking-widest text-custom-line">
+                     Sviluppato da
+                  </h3>
+                  <ul className="flex justify-center gap-3 p-0 list-none">
+                     <li>
+                        <a
+                           className="inline-flex rounded-full border border-custom-mg px-3 py-1 text-sm text-custom-fg transition-colors hover:border-blue-300 hover:text-blue-300"
+                           href="https://github.com/Davidebri"
+                           target="_blank"
+                           rel="noreferrer"
+                        >
+                           DavideBri
+                        </a>
+                     </li>
+                     <li>
+                        <a
+                           className="inline-flex rounded-full border border-custom-mg px-3 py-1 text-sm text-custom-fg transition-colors hover:border-blue-300 hover:text-blue-300"
+                           href="https://github.com/s-dimaria"
+                           target="_blank"
+                           rel="noreferrer"
+                        >
+                           s-dimaria
+                        </a>
+                     </li>
+                  </ul>
+                  <p className="mt-4 text-xs text-custom-line">
+                     Un ringraziamento speciale a{" "}
+                     <a
+                        className="text-blue-300 hover:underline"
+                        href="https://github.com/agtokty"
+                        target="_blank"
+                        rel="noreferrer"
+                     >
+                        agtokty
+                     </a>
+                  </p>
+               </section>
             </div>
          </div>
       </div>

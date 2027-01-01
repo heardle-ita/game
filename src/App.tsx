@@ -12,6 +12,8 @@ import ChronoOrderGame from "./components/games/ChronoOrderGame";
 import { ChronoSong } from "./types/interfaces/chronoSong";
 import { getChronoSongs } from "./services/chronoService";
 import { GAME_ROUTE_PATHS, GameRoute, getGameRoute } from "./services/gameRouting";
+import Header from "./components/Header";
+import LegalPolicyPage from "./components/legal/LegalPolicyPage";
 import "./App.css";
 
 function getCurrentRoute(): GameRoute {
@@ -66,7 +68,7 @@ function App() {
     let isMounted = true;
 
     const fetchData = async () => {
-      if (view === "hub") return;
+      if (view === "hub" || view === "privacy" || view === "cookies") return;
 
       setLoading(true);
       setLoadError("");
@@ -112,63 +114,75 @@ function App() {
 
   return (
     <>
-      {view === "hub" ? (
-        <GameHub
-          onPlayHeardle={() => navigateTo("heardle")}
-          onPlayChrono={() => navigateTo("chrono")}
-        />
-      ) : loading ? (
-        <LoadingSpinner />
-      ) : loadError ? (
-        <main className="game-load-error" role="alert">
-          <h2>Non riusciamo a caricare il gioco</h2>
-          <p>{loadError}</p>
-          <div>
-            <button type="button" onClick={() => setRetryCount((value) => value + 1)}>
-              Riprova
-            </button>
-            <button type="button" onClick={() => navigateTo("hub")}>
-              Tutti i giochi
-            </button>
-          </div>
-        </main>
-      ) : view === "chrono" ? (
-        <ChronoOrderGame
-          songs={chronoSongs}
-          accessToken={accessToken}
+      {view === "privacy" || view === "cookies" ? (
+        <LegalPolicyPage
+          policy={view}
           onBack={() => navigateTo("hub")}
         />
       ) : (
         <>
-          <button
-            className="game-back-link"
-            type="button"
-            onClick={() => navigateTo("hub")}
-          >
-            <svg
-              className="game-back-icon"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="11 18 5 12 11 6" />
-            </svg>
-            <span>Menu</span>
-          </button>
-          <GameContextProvider date={serverDate}>
-            <PlayerContainer
-              songConfig={currentSongConfig}
-              accessToken={accessToken}
-              date={serverDate}
+          <Header view={view} />
+          {view === "hub" ? (
+            <GameHub
+              onPlayHeardle={() => navigateTo("heardle")}
+              onPlayChrono={() => navigateTo("chrono")}
+              onOpenPrivacy={() => navigateTo("privacy")}
+              onOpenCookies={() => navigateTo("cookies")}
             />
-          </GameContextProvider>
+          ) : loading ? (
+            <LoadingSpinner />
+          ) : loadError ? (
+            <main className="game-load-error" role="alert">
+              <h2>Non riusciamo a caricare il gioco</h2>
+              <p>{loadError}</p>
+              <div>
+                <button type="button" onClick={() => setRetryCount((value) => value + 1)}>
+                  Riprova
+                </button>
+                <button type="button" onClick={() => navigateTo("hub")}>
+                  Tutti i giochi
+                </button>
+              </div>
+            </main>
+          ) : view === "chrono" ? (
+            <ChronoOrderGame
+              songs={chronoSongs}
+              accessToken={accessToken}
+              onBack={() => navigateTo("hub")}
+            />
+          ) : (
+            <>
+              <button
+                className="game-back-link"
+                type="button"
+                onClick={() => navigateTo("hub")}
+              >
+                <svg
+                  className="game-back-icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="19" y1="12" x2="5" y2="12" />
+                  <polyline points="11 18 5 12 11 6" />
+                </svg>
+                <span>Torna ai giochi</span>
+              </button>
+              <GameContextProvider date={serverDate}>
+                <PlayerContainer
+                  songConfig={currentSongConfig}
+                  accessToken={accessToken}
+                  date={serverDate}
+                />
+              </GameContextProvider>
+            </>
+          )}
         </>
       )}
     </>
